@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Show Project{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/show_project.css') }}">
+{% endblock %}
+
+{% block navmenu %}
+<div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ml-auto">
+        {% if project.status != 'Completed' %}
+        <li class="nav-item">
+            <a class="btn nav-btn" href="{{ url_for('faculty.update_status',project_id=project.project_id) }}">Update Status</a>
+        </li>
+        {% endif %}
+        {% if project.status == 'Pending Final Grading' %}
+        <li class="nav-item">
+            <a class="btn nav-btn" href="{{ url_for('faculty.grade_project',project_id=project.project_id) }}">Grade Project</a>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+            <a class="btn nav-btn" href="{{ url_for('projects.status_update_timeline', project_id=project.project_id) }}">Status History</a>
+        </li>
+        <li class="nav-item">
+            <a class="btn nav-btn" href="{{ url_for('faculty.faculty_dashboard') }}">Back</a>
+        </li>
+        <li class="nav-item">
+            <a class="btn nav-btn" href="{{ url_for('authenticate.logout') }}">Logout</a>
+        </li>
+    </ul>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card main-container-card animate__animated animate__fadeIn">
+        <div class="card-body">
+            <!-- Project Title -->
+            <div class="text-center mb-4">
+                <h1 class="project-title display-4">{{ project.title }}</h1>
+                <div class="thumbnail-card mt-3 mb-4 highlight-card">
+                    <img src="{{ url_for('static', filename=project.thumbnail) }}" class="img-fluid thumbnail-img" alt="Project Thumbnail">
+                </div>
+            </div>
+            <div class="row">
+                <!-- Abstract Section -->
+                <div class="col-md-8">
+                    <div class="card abstract-card mb-4 highlight-card animate__animated animate__fadeInLeft">
+                        <div class="card-header">
+                            <h4>Abstract</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>{{ project.abstract }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Details Section -->
+                <div class="col-md-4">
+                    <div class="card details-card mb-4 highlight-card animate__animated animate__fadeInRight">
+                        <div class="card-header">
+                            <h4>Project Details</h4>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Guide:</strong> {{ project.faculty_id }}</p>
+                            <p><strong>Status:</strong><span class="bg-success rounded text-white">{{ project.status }}</span></span></p>
+                            <p><strong>Department:</strong> {{ project.department }}</p>
+                            <p><strong>Category:</strong> {{ project.category.category_name }}</p>
+                            <p><strong>Team Members:</strong></p>
+                            <div class="team-members-list mt-2">
+                                {% for student in students %}
+                                <div class="team-member-item">
+                                    <p>{{ student.name }}: {{ student.student_id }}</p>
+                                </div>
+                                {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Description Section -->
+            <div class="card description-card mb-4 highlight-card animate__animated animate__fadeInUp">
+                <div class="card-header">
+                    <h4>Description</h4>
+                </div>
+                <div class="card-body">
+                    <p>{{ project.description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        gsap.from('.project-title', {
+            duration: 1,
+            scale: 0.8,
+            opacity: 0,
+            ease: 'elastic.out(1, 0.3)'
+        });
+
+        gsap.from('.abstract-card', {
+            duration: 1.2,
+            x: -100,
+            opacity: 0,
+            ease: 'power2.out'
+        });
+
+        gsap.from('.details-card', {
+            duration: 1.2,
+            x: 100,
+            opacity: 0,
+            ease: 'power2.out'
+        });
+
+        gsap.from('.description-card', {
+            duration: 1.5,
+            y: 50,
+            opacity: 0,
+            ease: 'power2.out'
+        });
+    });
+</script>
+{% endblock %}

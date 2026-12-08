@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block title %} Status Update Timeline {% endblock
+%} {% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/status_update_timeline.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="container my-5">
+  <div class="card mx-auto p-4 shadow-lg">
+    <h1 class="text-center mb-4 mt-1">Project Status Update Timeline</h1>
+
+    <div class="timeline mx-auto">
+      {% for status in history %}
+      <div class="status-step">
+        {% if not loop.first %}
+        <div class="tube"></div>
+        {% endif %}
+        <div class="dot {% if loop.last %}completed{% endif %}"></div>
+        <div class="status-info">
+          <p class="date-time">{{ status['updated_at'] }}</p>
+          {% if status['status'] is not none %}
+          <h3>{{ status['status'] }}</h3>
+          {% endif %}
+          <p>{{ status['reason'] }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

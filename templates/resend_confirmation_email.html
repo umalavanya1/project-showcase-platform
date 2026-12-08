@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Resend Confirmation Mail{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card mx-auto p-4 shadow-lg" style="max-width: 600px;">
+        <h3 class="text-center mb-4">Resend Confirmation Mail</h3>
+        
+        <form id="resendConfirmationForm" action="{{ url_for('authenticate.resend_confirmation') }}" method="POST">
+            <div class="form-group">
+                <label for="currentStatus" class="font-weight-bold">Email:</label>
+                <input type="text" class="form-control" id="email" name ="email">
+            </div>
+            
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary btn-lg mt-3" id="submitButton">Send Confirmation Mail</button>
+                <button type="button" class="btn btn-secondary btn-lg mt-3" id="backButton">Back</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('backButton').addEventListener('click', function() {
+    window.location.href = "{{ url_for('authenticate.login') }}";
+});
+</script>
+{% endblock %}
+

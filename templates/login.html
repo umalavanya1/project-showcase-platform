@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login - Project Showcase
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card mx-auto p-4 shadow-lg login-card">
+        <h2 class="text-center mb-4">Login</h2>
+        <form id="loginForm" action="{{ url_for('authenticate.login')}}" method="POST">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="{{url_for('authenticate.forgot_password')}}" class="text-primary forgot-password-link">Forgot Password?</a>
+                <a href="{{url_for('authenticate.resend_confirmation')}}" class="text-primary forgot-password-link">Resend Confirmation Email?</a>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="{{ url_for('authenticate.home')}}" class="btn btn-secondary btn-lg px-4">Back</a>
+                <button type="submit" class="btn btn-primary btn-lg px-4">Login</button>
+            </div>
+        </form>
+        <hr class="my-4">
+        <p class="text-center">
+            Don't have an account? <a href="{{ url_for('authenticate.register')}}">Register</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Additional scripts can be added here if required for login page functionality
+</script>
+{% endblock %}

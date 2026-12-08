@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}
+Register - Project Showcase
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/registration.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card mx-auto p-4 shadow-lg register-card">
+        <h2 class="text-center mb-4">Register</h2>
+        <form id="registerForm" action="{{url_for('authenticate.register')}}" method="POST">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">New Password</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter a password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+            </div>
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select class="form-control" id="department" name="department" required>
+                    <option value="" disabled selected>Select your department</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="MECH">MECH</option>
+                    <option value="CIVIL">CIVIL</option>
+                    <option value="EEE">EEE</option>
+                    <option value="CHEM">CHEM</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Role</label>
+                <div class="d-flex">
+                    <div class="custom-control custom-radio mr-3">
+                        <input type="radio" id="student" name="role" class="custom-control-input" value="Student" required>
+                        <label class="custom-control-label" for="student">Student</label>
+                    </div>
+                    <div class="custom-control custom-radio">
+                        <input type="radio" id="faculty" name="role" class="custom-control-input" value="Faculty" required>
+                        <label class="custom-control-label" for="faculty">Faculty</label>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-primary btn-lg px-4">Register</button>
+                <a href="{{ url_for('authenticate.home')}}" class="btn btn-secondary btn-lg px-4">Back</a>
+            </div>
+        </form>
+        <hr class="my-4">
+        <p class="text-center">
+            Already registered? <a href="{{url_for('authenticate.login')}}">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+
+        if (password !== confirmPassword) {
+            e.preventDefault();
+            Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: 'Passwords do not match!',
+                confirmButtonText: 'OK'
+            });
+        }
+    });
+</script>
+
+{% endblock %}

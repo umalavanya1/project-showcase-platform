@@ -1,0 +1,93 @@
+/* Main Container Card */
+.main-container-card {
+    background: linear-gradient(to bottom right, #f7f7f7, #ffffff);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Project Title */
+.card-body .project-title {
+    font-weight: 700;
+    color: #333;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Project Thumbnail Styling */
+.thumbnail-card {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.thumbnail-img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+/* Abstract and Details Cards */
+.abstract-card, .details-card, .description-card {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Highlighted Card Effect */
+.highlight-card:hover {
+    transform: scale(1.05); /* Scale the card slightly */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Add a larger shadow to highlight */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition */
+}
+
+/* Card Header */
+.card-header {
+    background: linear-gradient(90deg, #ff6ec7, #00c9ff);
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 10px 10px 0 0;
+}
+
+/* Card Body */
+.card-body {
+    padding: 20px;
+    font-size: 1rem;
+    color: #444;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Hover Effects */
+.card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+/* Button Hover Effects */
+.btn:hover {
+    background-color: #0056b3;
+    transition: background-color 0.3s ease;
+}

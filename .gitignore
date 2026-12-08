@@ -1,0 +1,19 @@
+# Byte-compiled / cached files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+
+# Environment variables & Flask instance data
+.env
+.env.local
+instance/
+
+# Logs and databases
+*.log
+*.sqlite3
+
+# Editor-specific files
+.vscode/
+.vs/

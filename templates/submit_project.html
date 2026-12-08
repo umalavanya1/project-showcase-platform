@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Project{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container {
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        max-width: 600px;
+        margin: 50px auto;
+        position: relative;
+        overflow: hidden;
+    }
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+    .form-group label {
+        font-weight: 500;
+    }
+    .btn-submit {
+        background-color: #ff6ec7;
+        color: white;
+        transition: background-color 0.3s ease;
+    }
+    .btn-submit:hover {
+        background-color: #00c9ff;
+    }
+    .form-container::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #ff6ec7, #00c9ff);
+        top: 0;
+        left: -100%;
+        z-index: -1;
+        transition: all 0.6s ease;
+    }
+    .form-container:hover::before {
+        left: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container animate__animated animate__fadeIn">
+    <h2>Project Details</h2>
+    <form id="projectForm" action="/get_project" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="title">Project Title</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+            <label for="guide_id">Guide ID</label>
+            <input type="text" class="form-control" id="guide_id" name="guide_id" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="abstract">Abstract</label>
+            <textarea class="form-control" id="abstract" name="abstract" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select class="form-control" id="category" name="category" required>
+                <option value="" disabled selected>Select a category</option>
+                  {% for category in categories %}
+                    <option value="{{ category.category_id }}">{{ category.category_name }}</option>
+                  {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="project_type">Project type</label>
+            <select class="form-control" id="project_type" name="project_type" required>
+                <option value="" disabled selected>Select Project Type</option>
+                <option value="Individual">Individual</option>
+                <option value="Group">Group</option>
+            </select>
+        </div>
+        <div id="studentFields" style="display: none;">
+            <div class="form-group">
+                <label for="student1_id">Student 2 Id:</label>
+                <input type="text" class="form-control" id="student1_id" name="student1_id">
+            </div>
+            <div class="form-group">
+                <label for="student2_id">Student 3 Id:</label>
+                <input type="text" class="form-control" id="student2_id" name="student2_id">
+            </div>
+            <div class="form-group">
+                <label for="student3_id">Student 4 Id:</label>
+                <input type="text" class="form-control" id="student3_id" name="student3_id">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="thumbnail">Project Thumbnail</label>
+            <input type="file" class="form-control-file" id="thumbnail" name="thumbnail" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-submit btn-block">Submit Project</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        gsap.from('.form-container', { 
+            duration: 1.5, 
+            opacity: 0, 
+            y: -50, 
+            ease: 'power2.out'
+        });
+
+        document.querySelector('.btn-submit').addEventListener('mouseenter', function() {
+            gsap.to(this, { duration: 0.3, scale: 1.1 });
+        });
+
+        document.querySelector('.btn-submit').addEventListener('mouseleave', function() {
+            gsap.to(this, { duration: 0.3, scale: 1 });
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const projectType = document.getElementById('project_type');
+        const studentFields = document.getElementById('studentFields');
+
+        projectType.addEventListener('change', function() {
+            if (this.value === 'Group') {
+                studentFields.style.display = 'block';
+            } else {
+                studentFields.style.display = 'none';
+            }
+        });
+    });
+</script>
+{% endblock %}

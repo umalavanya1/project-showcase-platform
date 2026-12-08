@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Project Status{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card mx-auto p-4 shadow-lg" style="max-width: 600px;">
+        <h3 class="text-center mb-4">Update Project Status</h3>
+        
+        <form id="statusUpdateForm" action="{{ url_for('faculty.update_status', project_id=project_id) }}" method="POST">
+            <div class="form-group">
+                <label for="currentStatus" class="font-weight-bold">Current Status:</label>
+                <input type="text" class="form-control" id="currentStatus" value="{{ current_status }}" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label for="newStatus" class="font-weight-bold">Select New Status:</label>
+                <select class="form-control" id="newStatus" name="newStatus">
+                    <!-- Options will be dynamically updated -->
+                </select>
+            </div>
+            
+            <div class="text-center">
+                <button type="button" class="btn btn-primary btn-lg mt-3" id="updateButton">Update Status</button>
+                <button type="button" class="btn btn-secondary btn-lg mt-3" id="cancelButton">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+const allowedTransitions = {
+    'Pending Approval': ['Approved', 'Rejected'],
+    'Approved': ['Abstract Approval Pending', 'Rejected'],
+    'Rejected': ['Pending Approval', 'Approved'],
+    'Abstract Approval Pending': ['Abstract Approved', 'Abstract Rejected'],
+    'Abstract Rejected': ['Abstract Approval Pending', 'Abstract Approved'],
+    'Abstract Approved': ['Under 1st Review'],
+    'Under 1st Review': ['1st Review Completed'],
+    '1st Review Completed': ['Under 2nd Review','Under Final Review'],
+    'Under 2nd Review': ['2nd Review Completed'],
+    '2nd Review Completed': ['Under Final Review'],
+    'Under Final Review':['Reviews Completed',],
+    'Reviews Completed':['Pending Final Grading', 'Completed'],
+    'Pending Final Grading': ['Completed'],
+    'Canceled': []
+};
+
+function updateStatusOptions(currentStatus) {
+    const newStatusDropdown = document.getElementById('newStatus');
+    newStatusDropdown.innerHTML = ''; // Clear existing options
+    
+    const allowedStatuses = allowedTransitions[currentStatus] || [];
+    
+    allowedStatuses.forEach(status => {
+        const option = document.createElement('option');
+        option.value = status;
+        option.textContent = status;
+        newStatusDropdown.appendChild(option);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const currentStatus = document.getElementById('currentStatus').value;
+    updateStatusOptions(currentStatus);
+});
+
+document.getElementById('updateButton').addEventListener('click', function() {
+    const newStatus = document.getElementById('newStatus').value;
+    
+    Swal.fire({
+        title: 'Confirm Update',
+        text: `Are you sure you want to update the status to "${newStatus}"?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, update it!',
+        cancelButtonText: 'No, cancel!',
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire(
+                'Updated!',
+                'The project status has been updated.',
+                'success'
+            ).then(() => {
+                document.getElementById('statusUpdateForm').submit();
+            });
+        }
+    });
+});
+
+document.getElementById('cancelButton').addEventListener('click', function() {
+    window.location.href = "{{ url_for('faculty.faculty_dashboard') }}"; // Adjust the route as needed
+});
+</script>
+{% endblock %}

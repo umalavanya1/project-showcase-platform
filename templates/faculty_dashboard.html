@@ -1,0 +1,207 @@
+{% extends "base.html" %} {% block title %}Faculty Dashboard{% endblock %} {%
+block extra_css %}
+<!-- Custom CSS for Faculty Dashboard -->
+<link
+  href="{{ url_for('static', filename='css/faculty_dashboard.css') }}"
+  rel="stylesheet"
+/>
+
+<style>
+  /* Ensure search container aligns properly */
+  .search-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px; /* Adjust width as needed */
+    margin: 0 auto;
+  }
+
+  /* Style the dropdown */
+  #search-results {
+    position: absolute;
+    top: 100%; /* Ensures dropdown appears just below the input */
+    left: 0;
+    width: 100%; /* Matches search bar width */
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: none;
+  }
+
+  /* Style each list item */
+  #search-results li {
+    padding: 10px;
+    list-style: none;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  #search-results li:last-child {
+    border-bottom: none;
+  }
+
+  #search-results li:hover {
+    background: #f0f0f0;
+  }
+
+  /* Style links inside list */
+  #search-results li a {
+    text-decoration: none;
+    color: black;
+    display: block;
+    width: 100%;
+  }
+</style>
+{% endblock %} {% block navmenu %}
+
+<!-- Search Bar with Typeahead -->
+<form
+  class="form-inline mx-auto"
+  method="GET"
+  action="{{ url_for('faculty.faculty_dashboard') }}"
+>
+  <div class="search-container">
+    <input
+      id="search-bar"
+      name="search"
+      class="form-control mr-sm-2 search-bar"
+      type="search"
+      placeholder="Search projects..."
+      aria-label="Search"
+      value="{{ request.args.get('search', '') }}"
+      autocomplete="off"
+    />
+    <button class="btn btn-search my-2 my-sm-0" type="submit">Search</button>
+    <ul id="search-results" class="list-group"></ul>
+  </div>
+</form>
+
+<!-- Toggler for Mobile View -->
+<button
+  class="navbar-toggler"
+  type="button"
+  data-toggle="collapse"
+  data-target="#navbarNav"
+  aria-controls="navbarNav"
+  aria-expanded="false"
+  aria-label="Toggle navigation"
+>
+  <span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- Buttons to the Right -->
+<div class="collapse navbar-collapse" id="navbarNav">
+  <ul class="navbar-nav ml-auto">
+    <li class="nav-item">
+      <a class="btn nav-btn" href="{{ url_for('projects.all_projects') }}"
+        >All Projects</a
+      >
+    </li>
+    <li class="nav-item">
+      <a class="btn nav-btn" href="{{ url_for('authenticate.logout') }}"
+        >Logout</a
+      >
+    </li>
+  </ul>
+</div>
+
+{% endblock %} {% block content %}
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Faculty Dashboard</h1>
+  <div class="row">
+    {% for project in projects %}
+    <div class="col-md-6 mb-4">
+      <div class="card project-card">
+        <div class="card-body">
+          <a
+            href="{{ url_for('faculty.show_project', project_id=project.project_id) }}"
+            class="card-link"
+          >
+            <img
+              src="{{ url_for('static', filename=project.thumbnail) }}"
+              class="card-img-top"
+              alt="Project Thumbnail"
+            />
+            <h5 class="card-title text-center">{{ project.title }}</h5>
+            <p class="card-text">
+              <strong>Student ID:</strong> {{ project.student_id }}
+            </p>
+            <p class="card-text">
+              <strong>Student Name:</strong> {{ project.submitter.name }}
+            </p>
+            <p class="card-text">
+              <strong>Status:</strong> {{ project.status }}
+            </p>
+            <p class="card-text">
+              <strong>Category:</strong> {{ project.category.category_name }}
+            </p>
+            <p class="card-text">
+              <strong>Department:</strong> {{ project.submitter.department }}
+            </p>
+          </a>
+          <a
+            href="{{ url_for('faculty.update_status', project_id=project.project_id) }}"
+          >
+            <button class="btn btn-update-status">Update Status</button>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let searchInput = document.getElementById("search-bar");
+    let resultsBox = document.getElementById("search-results");
+
+    searchInput.addEventListener("input", function () {
+      let query = this.value.trim();
+
+      if (query.length < 2) {
+        resultsBox.innerHTML = "";
+        resultsBox.style.display = "none"; // Hide dropdown
+        return;
+      }
+
+      fetch(`/search_dashboard?query=${query}`)
+        .then((response) => response.json())
+        .then((data) => {
+          resultsBox.innerHTML = ""; // Clear previous results
+          if (data.length === 0) {
+            resultsBox.style.display = "none"; // Hide if no results
+            return;
+          }
+
+          resultsBox.style.display = "block"; // Show dropdown
+
+          data.forEach((project) => {
+            let item = document.createElement("li");
+            item.classList.add("list-group-item", "search-item");
+            item.innerHTML = `<a href="/faculty_dashboard?search=${project.title}" class="search-link">${project.title}</a>`;
+            resultsBox.appendChild(item);
+          });
+        })
+        .catch((error) =>
+          console.error("Error fetching search results:", error)
+        );
+    });
+
+    // Hide dropdown when clicking outside
+    document.addEventListener("click", function (event) {
+      if (
+        !searchInput.contains(event.target) &&
+        !resultsBox.contains(event.target)
+      ) {
+        resultsBox.innerHTML = "";
+        resultsBox.style.display = "none";
+      }
+    });
+  });
+</script>
+{% endblock %}

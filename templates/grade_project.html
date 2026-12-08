@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Project Status{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card mx-auto p-4 shadow-lg" style="max-width: 600px;">
+        <h3 class="text-center mb-4">Grade Project</h3>
+        
+        <form id="gradeProjectForm" action="{{ url_for('faculty.grade_project', project_id=project_id) }}" method="POST">
+            <div class="form-group">
+                <label for="currentStatus" class="font-weight-bold">Grade:</label>
+                <input type="number" class="form-control" id="grade" name="grade" min="0" max="100" required>
+            </div>
+            
+            <div class="text-center">
+                <button type="button" class="btn btn-primary btn-lg mt-3" id="submitButton">Submit</button>
+                <button type="button" class="btn btn-secondary btn-lg mt-3" id="cancelButton">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+
+document.getElementById('submitButton').addEventListener('click', function() {
+    const newGrade = document.getElementById('grade').value;
+    if (newGrade < 0 || newGrade > 100) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Invalid Grade',
+            text: 'Grade should be between 0 and 100.',
+        });
+    }
+    else if(newGrade === ''){
+        Swal.fire({
+            icon: 'error',
+            title: 'Invalid Grade',
+            text: 'Grade cannot be empty.',
+        });
+    }
+    else{
+    Swal.fire({
+        title: 'Confirm Grade',
+        text: `Are you sure you want to grade the project with "${newGrade}"?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Grade it!',
+        cancelButtonText: 'No, cancel!',
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire(
+                'Graded!',
+                'The project has been Graded.',
+                'success'
+            ).then(() => {
+                document.getElementById('gradeProjectForm').submit();
+            });
+        }
+    });
+}
+});
+
+document.getElementById('cancelButton').addEventListener('click', function() {
+    window.location.href = "{{ url_for('faculty.faculty_dashboard') }}"; // Adjust the route as needed
+});
+</script>
+{% endblock %}
